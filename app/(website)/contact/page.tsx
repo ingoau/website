@@ -14,6 +14,11 @@ const contactMethods = [
     url: "mailto:me@ingo.au",
   },
   {
+    title: "Whatsapp",
+    subtitle: "Ingo Wolf",
+    url: "https://wa.me/qr/2I6NBPFBJV3UN1",
+  },
+  {
     title: "Discord",
     subtitle: "@ingo.au",
     url: "https://discord.com/users/907855965934714930",
