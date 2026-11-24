@@ -15,6 +15,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.2",
     "cn": "^0.5.2",
+    "roughjs": "^4.6.6",
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
