@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Fonts from "./Fonts.astro";
 import { menuItems } from "../lib/menu";
 import { cn } from "cn";
+import Highlight from "../components/Highlight.astro";
 
 const path = Astro.url.pathname;
 ---
@@ -30,12 +31,13 @@ const path = Astro.url.pathname;
                         class={cn(
                             "px-2 py-0.5 hover:bg-ctp-base active:opacity-90",
                             {
-                                "bg-ctp-mauve text-ctp-crust hover:bg-ctp-mauve":
-                                    item.href === path,
+                                "text-ctp-crust": item.href === path,
                             },
                         )}
                     >
-                        {item.title}
+                        <Highlight opacity={item.href === path ? 1 : 0}>
+                            {item.title}
+                        </Highlight>
                     </a>
                 </>
             ))}
