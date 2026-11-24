@@ -1,0 +1,28 @@
+---
+import { menuItems } from "../lib/menu";
+import { cn } from "cn";
+import Highlight from "../components/Highlight.astro";
+
+const path = Astro.url.pathname;
+---
+
+<div class="max-w-3xl mx-auto w-full flex p-2 gap-1">
+    <a href="" class="font-mono">
+        Ingo Wolf
+    </a>
+    <div class="grow"></div>
+    {menuItems.map((item) => (
+        <>
+            <a
+                href={item.href}
+                class={cn("px-2 py-0.5 hover:bg-ctp-base active:opacity-90", {
+                    "text-ctp-crust": item.href === path,
+                })}
+            >
+                <Highlight opacity={item.href === path ? 1 : 0}>
+                    {item.title}
+                </Highlight>
+            </a>
+        </>
+    ))}
+</div>
