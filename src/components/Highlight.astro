@@ -1,7 +1,7 @@
 ---
 import rough from "roughjs";
 
-const { color = "#cba6f7", roughness = 2 } = Astro.props;
+const { color = "#cba6f7", roughness = 2, opacity = 0.6 } = Astro.props;
 
 const gen = rough.generator();
 const line = gen.line(0, 20, 300, 20, {
@@ -14,16 +14,16 @@ const paths = gen.toPaths(line);
 const pathTags = paths
     .map(
         (path) =>
-            `<path d="${path.d}" stroke="${path.stroke}" stroke-width="${path.strokeWidth}" stroke-opacity="0.6" fill="none"/>`,
+            `<path d="${path.d}" stroke="${path.stroke}" stroke-width="${path.strokeWidth}" stroke-opacity="${opacity}" fill="none"/>`,
     )
     .join("");
 
-const svg = `<svg viewBox="0 0 300 40" preserveAspectRatio="none">${pathTags}</svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" preserveAspectRatio="none">${pathTags}</svg>`;
 
-const background = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+const bg = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 ---
 
-<mark style={`background-image: ${background}`}>
+<mark style={`background-image: ${bg}`}>
     <slot />
 </mark>
 
