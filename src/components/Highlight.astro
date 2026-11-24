@@ -1,0 +1,40 @@
+---
+import rough from "roughjs";
+
+const { color = "#cba6f7", roughness = 2 } = Astro.props;
+
+const gen = rough.generator();
+const line = gen.line(0, 20, 300, 20, {
+    stroke: color,
+    strokeWidth: 30,
+    roughness,
+});
+const paths = gen.toPaths(line);
+
+const pathTags = paths
+    .map(
+        (path) =>
+            `<path d="${path.d}" stroke="${path.stroke}" stroke-width="${path.strokeWidth}" stroke-opacity="0.6" fill="none"/>`,
+    )
+    .join("");
+
+const svg = `<svg viewBox="0 0 300 40" preserveAspectRatio="none">${pathTags}</svg>`;
+
+const background = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+---
+
+<mark style={`background-image: ${background}`}>
+    <slot />
+</mark>
+
+<style>
+    mark {
+        color: inherit;
+        background-color: transparent;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        padding: 0 0.2em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+</style>
