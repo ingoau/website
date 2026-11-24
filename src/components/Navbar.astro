@@ -15,7 +15,7 @@ const path = Astro.url.pathname;
         <>
             <a
                 href={item.href}
-                class={cn("px-2 py-0.5 hover:bg-ctp-base active:opacity-90", {
+                class={cn("px-2 py-0.5 hover:bg-ctp-base active:opacity-75", {
                     "text-ctp-crust": item.href === path,
                 })}
             >
@@ -25,7 +25,7 @@ const path = Astro.url.pathname;
             </a>
         </>
     ))}
-    <button class="px-2 py-0.5 hover:bg-ctp-base active:opacity-90 cursor-pointer">
+    <button class="px-2 py-0.5 hover:bg-ctp-base active:opacity-75 cursor-pointer">
         more
     </button>
 </div>
