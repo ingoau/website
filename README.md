@@ -3,7 +3,7 @@ This is my personal website yay
 
 ## Tech stack
 * Astro
-* Sanity CMS
+* Markdown content collections
 * Tailwind CSS
 * Cloudflare Workers
 * Unplugin Icons
