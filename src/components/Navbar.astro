@@ -7,27 +7,29 @@ import SearchButton from "./SearchButton.astro";
 const path = Astro.url.pathname;
 ---
 
-<div class="max-w-3xl mx-auto w-full flex p-2 gap-1">
-    <a href="" class="font-mono">
-        Ingo Wolf
-    </a>
-    <div class="grow"></div>
-    {menuItems.map((item) => (
-        <>
-            <a
-                href={item.href}
-                class={cn(
-                    "px-2 py-0.5 hover:bg-ctp-base active:opacity-75 sm:block hidden",
-                    {
-                        "text-ctp-crust": item.href === path,
-                    },
-                )}
-            >
-                <Highlight opacity={item.href === path ? 1 : 0}>
-                    {item.title}
-                </Highlight>
-            </a>
-        </>
-    ))}
-    <SearchButton class="px-2 py-0.5 hover:bg-ctp-base active:opacity-75 cursor-pointer" />
+<div class="w-full sticky top-0 from-ctp-crust to-transparent bg-linear-to-b">
+    <div class="max-w-3xl mx-auto w-full flex p-2 gap-1">
+        <a href="" class="font-mono">
+            Ingo Wolf
+        </a>
+        <div class="grow"></div>
+        {menuItems.map((item) => (
+            <>
+                <a
+                    href={item.href}
+                    class={cn(
+                        "px-2 py-0.5 hover:bg-ctp-base active:opacity-75 sm:block hidden",
+                        {
+                            "text-ctp-crust": item.href === path,
+                        },
+                    )}
+                >
+                    <Highlight opacity={item.href === path ? 1 : 0}>
+                        {item.title}
+                    </Highlight>
+                </a>
+            </>
+        ))}
+        <SearchButton class="px-2 py-0.5 hover:bg-ctp-base active:opacity-75 cursor-pointer" />
+    </div>
 </div>
