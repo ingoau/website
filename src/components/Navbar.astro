@@ -16,9 +16,12 @@ const path = Astro.url.pathname;
         <>
             <a
                 href={item.href}
-                class={cn("px-2 py-0.5 hover:bg-ctp-base active:opacity-75", {
-                    "text-ctp-crust": item.href === path,
-                })}
+                class={cn(
+                    "px-2 py-0.5 hover:bg-ctp-base active:opacity-75 sm:block hidden",
+                    {
+                        "text-ctp-crust": item.href === path,
+                    },
+                )}
             >
                 <Highlight opacity={item.href === path ? 1 : 0}>
                     {item.title}
