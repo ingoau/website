@@ -18,7 +18,10 @@ export default function Search() {
       <Command.Input className="border-b outline-0 p-2" />
       <Command.List>
         {menuItems.map((item) => (
-          <Command.Item key={item.href} className="p-2 border-b">
+          <Command.Item
+            key={item.href}
+            className="p-2 border-b aria-selected:bg-ctp-overlay0"
+          >
             {item.title}
           </Command.Item>
         ))}
