@@ -2,6 +2,7 @@
 import { menuItems } from "../lib/menu";
 import { cn } from "cn";
 import Highlight from "../components/Highlight.astro";
+import SearchButton from "./SearchButton.astro";
 
 const path = Astro.url.pathname;
 ---
@@ -25,7 +26,5 @@ const path = Astro.url.pathname;
             </a>
         </>
     ))}
-    <button class="px-2 py-0.5 hover:bg-ctp-base active:opacity-75 cursor-pointer">
-        more
-    </button>
+    <SearchButton class="px-2 py-0.5 hover:bg-ctp-base active:opacity-75 cursor-pointer" />
 </div>
