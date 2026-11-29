@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Fonts from "./Fonts.astro";
 import Navbar from "../components/Navbar.astro";
+import Command from "../components/Command";
 ---
 
 <html lang="en">
@@ -17,5 +18,6 @@ import Navbar from "../components/Navbar.astro";
     <body class="bg-ctp-crust text-ctp-text">
         <Navbar />
         <slot />
+        <Command client:load />
     </body>
 </html>
