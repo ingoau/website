@@ -7,7 +7,13 @@ import SearchButton from "./SearchButton.astro";
 const path = Astro.url.pathname;
 ---
 
-<div class="w-full sticky top-0 from-ctp-crust to-transparent bg-linear-to-b">
+<div class="w-full sticky top-0">
+    <!-- Thanks claude for this -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] bg-linear-to-b from-ctp-crust to-transparent mask-b-from-40%"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] backdrop-blur-[1px] mask-b-from-50%"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] backdrop-blur-xs mask-b-from-25%"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] backdrop-blur-sm mask-b-from-0% mask-b-to-40%"></div>
+
     <div class="max-w-3xl mx-auto w-full flex p-2 gap-1">
         <a href="" class="font-mono">
             Ingo Wolf
