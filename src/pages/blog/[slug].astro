@@ -19,7 +19,7 @@ const { Content } = await render(post);
 
 const postImage =
   post.data.image &&
-  (await getImage({ src: post.data.image, width: 1200, format: "jpg" })).src;
+  (await getImage({ src: post.data.image, width: 1200, format: "png" })).src;
 const postUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const postDate = post.data.publishedAt.toISOString();
 const blogPostingSchema = {
