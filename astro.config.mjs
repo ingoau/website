@@ -1,15 +1,12 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
-import { loadEnv } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 import cloudflare from "@astrojs/cloudflare";
-import sanity from "@sanity/astro";
 import Icons from "unplugin-icons/vite";
 import sitemap from "@astrojs/sitemap";
-
-const PUBLIC_SANITY_PROJECT_ID = "n6kwawc1";
-const PUBLIC_SANITY_DATASET = "production";
+import { satteri } from "@astrojs/markdown-satteri";
+import { codeBlocks, externalLinks } from "./src/lib/markdown.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,26 +24,19 @@ export default defineConfig({
     prefetchAll: true,
   },
 
-  image: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-        pathname: `/images/${PUBLIC_SANITY_PROJECT_ID}/production/**`,
-      },
-    ],
+  markdown: {
+    shikiConfig: {
+      theme: "catppuccin-mocha",
+      wrap: true,
+    },
+    processor: satteri({
+      // Keep quotes and dashes exactly as written in the content.
+      features: { smartPunctuation: false },
+      hastPlugins: [codeBlocks, externalLinks],
+    }),
   },
 
-  integrations: [
-    react(),
-    sanity({
-      projectId: PUBLIC_SANITY_PROJECT_ID,
-      dataset: PUBLIC_SANITY_DATASET,
-      studioBasePath: "/admin",
-      useCdn: false,
-    }),
-    sitemap(),
-  ],
+  integrations: [react(), sitemap()],
 
   compressHTML: true,
 
