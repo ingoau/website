@@ -8,7 +8,7 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string().optional(),
-      publishedAt: z.coerce.date(),
+      publishedAt: z.date(),
       image: image().optional(),
     }),
 });
@@ -19,12 +19,17 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       description: z.string().optional(),
-      publishedAt: z.coerce.date(),
+      publishedAt: z.date(),
       image: image().optional(),
       imageAlt: z.string().optional(),
       blogPost: reference("blog").optional(),
       links: z
-        .array(z.object({ title: z.string(), url: z.string().url() }))
+        .array(
+          z.object({
+            title: z.string(),
+            url: z.url({ protocol: /^https?$/ }),
+          }),
+        )
         .default([]),
     }),
 });

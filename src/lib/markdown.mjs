@@ -1,6 +1,8 @@
 // @ts-check
 // Sätteri hast plugins for markdown content (blog posts, projects).
 
+/** @typedef {NonNullable<import("@astrojs/markdown-satteri").SatteriProcessorOptions["hastPlugins"]>[number]} HastPluginEntry */
+
 /** @type {Record<string, string>} */
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escapeHtml = (/** @type {string} */ s) =>
@@ -21,7 +23,7 @@ const codeBlockOpen = (/** @type {string} */ language) =>
  * Wraps Shiki-highlighted code blocks in the framed block with a language
  * label and copy button (see CopyCodeScript.astro). Runs after Astro's
  * highlight plugin.
- * @type {import("satteri").HastPluginEntry}
+ * @type {HastPluginEntry}
  */
 export const codeBlocks = {
   name: "code-blocks",
@@ -43,7 +45,7 @@ export const codeBlocks = {
 
 /**
  * Opens links in a new tab.
- * @type {import("satteri").HastPluginEntry}
+ * @type {HastPluginEntry}
  */
 export const externalLinks = {
   name: "external-links",
