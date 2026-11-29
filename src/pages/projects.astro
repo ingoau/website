@@ -1,38 +1,34 @@
 ---
 import Header from "@/components/Header.astro";
 import Layout from "@/layouts/Layout.astro";
-import { projectsQuery, urlFor } from "@/lib/sanity/queries";
 import { Image } from "astro:assets";
-import type { Project } from "sanity.types";
-import { sanityClient } from "sanity:client";
+import { getCollection } from "astro:content";
 
-const projects = (await sanityClient.fetch(projectsQuery)) as Project[];
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
 ---
 
 <Layout description="Projects by me!" title="Projects">
   <Header class:list="border-x">Projects</Header>
   <div class="grid grid-cols-2 border-l">
     {
-      projects.map((project, index) => (
+      projects.map((project) => (
         <div class="flex flex-col border-r border-b">
-          {project.mainImage && project.mainImage.asset && (
+          {project.data.image && (
             <Image
-              alt={project.title ?? ""}
+              alt={project.data.imageAlt ?? project.data.title}
               class="aspect-video w-full border-b object-cover"
+              fit="cover"
               height="450"
-              src={urlFor(project.mainImage)
-                .width(800)
-                .height(450)
-                .fit("crop")
-                .auto("format")
-                .url()}
+              src={project.data.image}
               width="800"
             />
           )}
-          <h2 class="w-full border-b p-4 text-2xl">{project.title}</h2>
-          <p class="p-4">{project.description}</p>
+          <h2 class="w-full border-b p-4 text-2xl">{project.data.title}</h2>
+          <p class="p-4">{project.data.description}</p>
           <div class="mt-auto flex w-full flex-row border-t">
-            {project.links?.map((link) => (
+            {project.data.links.map((link) => (
               <a
                 class="btn-interactive border-r px-4 py-2"
                 href={link.url}
