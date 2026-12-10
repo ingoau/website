@@ -6,3 +6,7 @@
     --font-mono: var(--font-dm-mono);
     --font-serif: var(--font-dm-serif);
 }
+
+* {
+    @apply border-ctp-overlay0;
+}
