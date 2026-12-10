@@ -15,7 +15,10 @@ export default function Search() {
       contentClassName="fixed left-1/2 top-24 -translate-x-1/2 bg-ctp-base border border-b-0 min-w-md z-100"
       className="flex flex-col"
     >
-      <Command.Input className="border-b outline-0 p-2" />
+      <Command.Input
+        className="border-b outline-0 p-2 px-3"
+        placeholder="search..."
+      />
       <Command.List>
         {menuItems.map((item) => (
           <Item key={item.href}>{item.title}</Item>
@@ -28,7 +31,7 @@ export default function Search() {
 function Item({ ...props }) {
   return (
     <Command.Item
-      className="p-2 border-b aria-selected:bg-ctp-overlay0"
+      className="p-2 border-b aria-selected:bg-ctp-surface0 px-3"
       {...props}
     ></Command.Item>
   );
