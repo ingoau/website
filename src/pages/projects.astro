@@ -1,5 +1,30 @@
 ---
+import Highlight from "../components/Highlight.astro";
 import Layout from "../layout/Layout.astro";
 ---
 
-<Layout />
+<Layout>
+    <div class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4 p-2 pb-8 pt-20">
+        <h1 class="text-7xl text-ctp-mauve">Projects</h1>
+    </div>
+    <div class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+            {Array(50)
+                .fill(1)
+                .map((_, i) => (
+                    <a class="block p-2 w-full hover:bg-ctp-base active:opacity-75 aria-selected:[--highlight-opacity:1] [--highlight-opacity:0] aria-selected:text-ctp-base">
+                        <Highlight>Project name</Highlight>
+                    </a>
+                ))}
+        </div>
+        <div>
+            <div class="sticky top-20">
+                <div class="flex flex-col gap-2">
+                    <div class="bg-white w-full aspect-video"></div>
+                    <h2 class="text-2xl">Project name</h2>
+                    <p>Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</Layout>
