@@ -30,6 +30,8 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@catppuccin/tailwindcss": "^1.0.0"
+    "@catppuccin/tailwindcss": "^1.0.0",
+    "@iconify-json/ri": "^1.2.10",
+    "unplugin-icons": "^24.0.0"
   }
 }
