@@ -34,7 +34,7 @@ function Item({
 }: React.ComponentProps<typeof Command.Item> & { href?: string }) {
   return (
     <Command.Item
-      className="p-2 border-b aria-selected:bg-ctp-surface0 px-3"
+      className="p-2 border-b aria-selected:bg-ctp-mauve aria-selected:text-ctp-base px-3"
       {...props}
       onSelect={(...args) => {
         if (props.onSelect) props.onSelect(...args);
