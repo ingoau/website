@@ -8,8 +8,7 @@ export default function Search() {
 
   return (
     <Command.Dialog
-      // open={$isSearchOpen}
-      open
+      open={$isSearchOpen}
       onOpenChange={isSearchOpen.set}
       overlayClassName="fixed inset-0 z-50 bg-ctp-crust/70"
       contentClassName="fixed left-1/2 top-24 -translate-x-1/2 bg-ctp-base border border-b-0 min-w-md z-100"
