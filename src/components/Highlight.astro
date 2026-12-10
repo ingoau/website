@@ -3,7 +3,7 @@ import rough from "roughjs";
 
 // color and opacity are optional: leave them out to control them from CSS
 // with --highlight-color and --highlight-opacity.
-const { color, roughness = 2, opacity } = Astro.props;
+const { color, roughness = 2, opacity, class: className } = Astro.props;
 
 const gen = rough.generator();
 const line = gen.line(0, 20, 300, 20, {
@@ -30,7 +30,7 @@ if (color !== undefined) style += ` --highlight-color: ${color};`;
 if (opacity !== undefined) style += ` --highlight-opacity: ${opacity};`;
 ---
 
-<mark style={style}>
+<mark class={className} style={style}>
     <slot />
 </mark>
 
