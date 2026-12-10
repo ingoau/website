@@ -8,14 +8,14 @@ export const menuItems: {
   },
   {
     title: "projects",
-    href: "/projects",
+    href: "/projects/",
   },
   {
     title: "posts",
-    href: "/posts",
+    href: "/posts/",
   },
   {
     title: "contact",
-    href: "/contact",
+    href: "/contact/",
   },
 ];
