@@ -1,41 +1,61 @@
 ---
 import rough from "roughjs";
 
-const { color = "#cba6f7", roughness = 2, opacity = 0.6 } = Astro.props;
+// color and opacity are optional: leave them out to control them from CSS
+// with --highlight-color and --highlight-opacity.
+const { color, roughness = 2, opacity } = Astro.props;
 
 const gen = rough.generator();
 const line = gen.line(0, 20, 300, 20, {
-    stroke: color,
+    stroke: "#000",
     strokeWidth: 30,
     roughness,
 });
 const paths = gen.toPaths(line);
 
+// The SVG is only used as a mask (its shape), so its stroke colour doesn't matter.
 const pathTags = paths
     .map(
         (path) =>
-            `<path d="${path.d}" stroke="${path.stroke}" stroke-width="${path.strokeWidth}" stroke-opacity="${opacity}" fill="none"/>`,
+            `<path d="${path.d}" stroke="#000" stroke-width="${path.strokeWidth}" fill="none"/>`,
     )
     .join("");
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" preserveAspectRatio="none">${pathTags}</svg>`;
 
-const bg = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+const mask = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
+let style = `--highlight-mask: ${mask};`;
+if (color !== undefined) style += ` --highlight-color: ${color};`;
+if (opacity !== undefined) style += ` --highlight-opacity: ${opacity};`;
 ---
 
-<mark style={`background-image: ${bg}`}>
+<mark style={style}>
     <slot />
 </mark>
 
 <style>
     mark {
+        position: relative;
+        isolation: isolate;
         color: inherit;
         background-color: transparent;
-        background-size: 100% 100%;
-        background-repeat: no-repeat;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
         padding: 0 0.2em;
         margin: 0 -0.2em;
+    }
+
+    mark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--highlight-color, #cba6f7);
+        opacity: var(--highlight-opacity, 0.6);
+        -webkit-mask-image: var(--highlight-mask);
+        mask-image: var(--highlight-mask);
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
     }
 </style>
