@@ -12,8 +12,9 @@ import Layout from "../layout/Layout.astro";
             {Array(50)
                 .fill(1)
                 .map((_, i) => (
-                    <a class="block p-2 w-full hover:bg-ctp-base active:opacity-75 aria-selected:[--highlight-opacity:1] [--highlight-opacity:0] aria-selected:text-ctp-base">
+                    <a class="p-2 w-full hover:bg-ctp-base active:opacity-75 aria-selected:[--highlight-opacity:1] [--highlight-opacity:0] aria-selected:text-ctp-base flex flex-row">
                         <Highlight>Project name</Highlight>
+                        <div class="grow"></div>
                     </a>
                 ))}
         </div>
