@@ -14,3 +14,9 @@
 html {
     scrollbar-gutter: stable;
 }
+
+/* scrollbar-gutter already reserves the scrollbar's space, so undo the
+   margin Radix's scroll lock adds to compensate for a hidden scrollbar */
+html body[data-scroll-locked] {
+    margin-right: 0 !important;
+}
