@@ -21,18 +21,27 @@ export default function Search() {
       />
       <Command.List>
         {menuItems.map((item) => (
-          <Item key={item.href}>{item.title}</Item>
+          <Item key={item.href} href={item.href}>
+            {item.title}
+          </Item>
         ))}
       </Command.List>
     </Command.Dialog>
   );
 }
 
-function Item({ ...props }) {
+function Item({
+  ...props
+}: React.ComponentProps<typeof Command.Item> & { href?: string }) {
   return (
     <Command.Item
       className="p-2 border-b aria-selected:bg-ctp-surface0 px-3"
       {...props}
+      onSelect={(...args) => {
+        if (props.onSelect) props.onSelect(...args);
+
+        if (props.href) location.href = props.href;
+      }}
     ></Command.Item>
   );
 }
