@@ -10,3 +10,7 @@
 * {
     @apply border-ctp-overlay0;
 }
+
+html {
+    scrollbar-gutter: stable;
+}
