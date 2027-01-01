@@ -7,11 +7,11 @@ interface Props {
 }
 
 const { src } = Astro.props;
-const className = "w-full aspect-video object-contain bg-ctp-base";
+const className = "w-full aspect-video object-contain bg-ctp-base rounded-lg";
 ---
 
 {typeof src === "string" ? (
-    <img class:list={["rounded-lg"]} src={src} alt="" class={className} />
+    <img src={src} alt="" class={className} />
 ) : (
-    <Image class:list={["rounded-lg"]} src={src} alt="" class={className} />
+    <Image src={src} alt="" class={className} />
 )}
