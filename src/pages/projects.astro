@@ -4,31 +4,37 @@ import Highlight from "../components/Highlight.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Layout from "../layout/Layout.astro";
 
+type Project = CollectionEntry<"projects">;
+
 const sectionOrder = ["Contributions", "Events"];
 
-function sectionRank(section?: string) {
+function sectionRank(section?: string): number {
     if (section === undefined) return -1;
     const index = sectionOrder.indexOf(section);
     return index === -1 ? sectionOrder.length : index;
 }
 
-function projectDate(data: CollectionEntry<"projects">["data"]) {
+function projectDate(data: Project["data"]): Date {
     return data.finishedDate ?? data.startedDate;
 }
 
-const projects = await getCollection("projects");
+const projects: Project[] = await getCollection("projects");
 projects.sort((a, b) => {
     if (a.data.section !== b.data.section) {
-        return sectionRank(a.data.section) - sectionRank(b.data.section)
-            || (a.data.section ?? "").localeCompare(b.data.section ?? "", "en");
+        return (
+            sectionRank(a.data.section) - sectionRank(b.data.section) ||
+            (a.data.section ?? "").localeCompare(b.data.section ?? "", "en")
+        );
     }
 
     if (a.data.order !== b.data.order) {
         return (a.data.order ?? Infinity) - (b.data.order ?? Infinity);
     }
 
-    return projectDate(b.data).getTime() - projectDate(a.data).getTime()
-        || a.id.localeCompare(b.id, "en");
+    return (
+        projectDate(b.data).getTime() - projectDate(a.data).getTime() ||
+        a.id.localeCompare(b.id, "en")
+    );
 });
 ---
 
@@ -38,19 +44,22 @@ projects.sort((a, b) => {
         <div class="flex flex-col">
             {projects.map(({ id, data }, i) => (
                 <>
-                    {data.section && data.section !== projects[i - 1]?.data.section && (
-                        <h2 class="mt-6 first:mt-0 mb-1 px-2 flex items-center gap-3 wrap-anywhere text-ctp-mauve">
-                            {data.section}
-                            <span class="grow border-t border-ctp-surface0"></span>
-                        </h2>
-                    )}
+                    {data.section &&
+                        data.section !== projects[i - 1]?.data.section && (
+                            <h2 class="mt-6 first:mt-0 mb-1 px-2 flex items-center gap-3 wrap-anywhere text-ctp-mauve">
+                                {data.section}
+                                <span class="grow border-t border-ctp-surface0"></span>
+                            </h2>
+                        )}
                     <a
                         href={`/projects/${id}/`}
                         data-project
                         data-active={i === 0}
                         class="flex items-center justify-between gap-4 p-2 text-lg active:opacity-75 data-[active=true]:[--highlight-opacity:1] [--highlight-opacity:0] data-[active=true]:text-ctp-base"
                     >
-                        <Highlight seed={id} class="wrap-anywhere">{data.title}</Highlight>
+                        <Highlight seed={id} class="wrap-anywhere">
+                            {data.title}
+                        </Highlight>
                         <time class="shrink-0 text-sm text-ctp-subtext0">
                             {projectDate(data).getUTCFullYear()}
                         </time>
