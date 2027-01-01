@@ -1,6 +1,6 @@
 # Agent instructions
 
-This is my personal site
+This is my personal site. This document details how I want you to act when working on it.
 
 ## Keeping me in the loop
 
