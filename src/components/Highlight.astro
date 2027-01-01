@@ -1,15 +1,33 @@
 ---
 import rough from "roughjs";
 
+interface Props {
+    seed: string;
+    color?: string;
+    roughness?: number;
+    opacity?: number;
+    class?: string;
+}
+
+function hashSeed(value: string): number {
+    let hash = 5381;
+    for (let i = 0; i < value.length; i++) {
+        hash = Math.imul(hash, 33) ^ value.charCodeAt(i);
+    }
+    // Rough.js uses Math.random() when the seed is zero.
+    return (hash & 0x7fffffff) || 1;
+}
+
 // color and opacity are optional: leave them out to control them from CSS
 // with --highlight-color and --highlight-opacity.
-const { color, roughness = 2, opacity, class: className } = Astro.props;
+const { seed, color, roughness = 2, opacity, class: className } = Astro.props;
 
 const gen = rough.generator();
 const line = gen.line(0, 20, 300, 20, {
     stroke: "#000",
     strokeWidth: 30,
     roughness,
+    seed: hashSeed(seed),
 });
 const paths = gen.toPaths(line);
 

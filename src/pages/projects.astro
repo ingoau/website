@@ -19,7 +19,7 @@ const projects: CollectionEntry<"projects">[] = await getCollection("projects");
                     data-active={i === 0}
                     class="p-2 text-lg active:opacity-75 data-[active=true]:[--highlight-opacity:1] [--highlight-opacity:0] data-[active=true]:text-ctp-base"
                 >
-                    <Highlight>{data.title}</Highlight>
+                    <Highlight seed={id}>{data.title}</Highlight>
                 </a>
             ))}
         </div>

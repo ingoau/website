@@ -30,7 +30,7 @@ const path = Astro.url.pathname;
                         },
                     )}
                 >
-                    <Highlight opacity={item.href === path ? 1 : 0}>
+                    <Highlight seed={item.href} opacity={item.href === path ? 1 : 0}>
                         {item.title}
                     </Highlight>
                 </a>
