@@ -50,7 +50,7 @@
 
 .prose-mocha a,
 .link {
-    @apply text-ctp-mauve underline underline-offset-4 hover:text-ctp-pink active:opacity-75;
+    @apply text-ctp-mauve underline underline-offset-3 active:opacity-75;
 }
 
 html {
