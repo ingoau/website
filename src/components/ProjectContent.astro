@@ -1,0 +1,26 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+    preview?: boolean;
+}
+
+function excerpt(html: string): string {
+    const cutoff = html.search(/<!--\s*more\s*-->/);
+    if (cutoff !== -1) return html.slice(0, cutoff);
+    return html.match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0] ?? "";
+}
+
+const { project, preview } = Astro.props;
+const { rendered } = project;
+const { Content } = await render(
+    preview && rendered
+        ? { ...project, rendered: { ...rendered, html: excerpt(rendered.html) } }
+        : project,
+);
+---
+
+<div class="space-y-3 wrap-anywhere [&_a]:text-ctp-mauve [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_h2]:font-serif [&_h2]:text-2xl">
+    <Content />
+</div>
