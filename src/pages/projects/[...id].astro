@@ -1,0 +1,29 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import Layout from "../../layout/Layout.astro";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+export async function getStaticPaths() {
+    const projects: CollectionEntry<"projects">[] = await getCollection("projects");
+    return projects.map(project => ({
+        params: { id: project.id },
+        props: { project },
+    }));
+}
+
+const { project } = Astro.props;
+const { title, description, image } = project.data;
+const { Content } = await render(project);
+---
+
+<Layout>
+    <article class="max-w-3xl mx-auto p-2 pt-20 space-y-4">
+        <h1 class="text-5xl text-ctp-mauve">{title}</h1>
+        <p>{description}</p>
+        {image && <img src={image} alt="" class="w-full aspect-video object-contain bg-ctp-base" />}
+        <Content />
+    </article>
+</Layout>

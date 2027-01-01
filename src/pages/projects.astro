@@ -1,6 +1,9 @@
 ---
+import { type CollectionEntry, getCollection } from "astro:content";
 import Highlight from "../components/Highlight.astro";
 import Layout from "../layout/Layout.astro";
+
+const projects: CollectionEntry<"projects">[] = await getCollection("projects");
 ---
 
 <Layout>
@@ -8,24 +11,58 @@ import Layout from "../layout/Layout.astro";
         <h1 class="text-7xl text-ctp-mauve">Projects</h1>
     </div>
     <div class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4">
-        <div class="flex flex-col gap-2">
-            {Array(50)
-                .fill(1)
-                .map((_, i) => (
-                    <a class="p-2 w-full hover:bg-ctp-base active:opacity-75 aria-selected:[--highlight-opacity:1] [--highlight-opacity:0] aria-selected:text-ctp-base flex flex-row">
-                        <Highlight>Project name</Highlight>
-                        <div class="grow"></div>
-                    </a>
-                ))}
+        <div class="flex flex-col">
+            {projects.map(({ id, data }, i) => (
+                <a
+                    href={`/projects/${id}/`}
+                    data-project
+                    data-active={i === 0}
+                    class="p-2 text-lg active:opacity-75 data-[active=true]:[--highlight-opacity:1] [--highlight-opacity:0] data-[active=true]:text-ctp-base"
+                >
+                    <Highlight>{data.title}</Highlight>
+                </a>
+            ))}
         </div>
-        <div>
-            <div class="sticky top-20">
-                <div class="flex flex-col gap-2">
-                    <div class="bg-white w-full aspect-video"></div>
-                    <h2 class="text-2xl">Project name</h2>
-                    <p>Description</p>
-                </div>
-            </div>
+        <div class="sticky top-20 self-start">
+            {projects.map(({ id, data }, i) => (
+                <a
+                    href={`/projects/${id}/`}
+                    data-preview
+                    hidden={i !== 0}
+                    class="block space-y-2"
+                >
+                    {data.image && (
+                        <img
+                            src={data.image}
+                            alt=""
+                            class="w-full aspect-video object-contain bg-ctp-base"
+                        />
+                    )}
+                    <h2 class="text-2xl">{data.title}</h2>
+                    <p>{data.description}</p>
+                </a>
+            ))}
         </div>
     </div>
 </Layout>
+
+<script>
+    const links =
+        document.querySelectorAll<HTMLAnchorElement>("[data-project]");
+    const previews =
+        document.querySelectorAll<HTMLAnchorElement>("[data-preview]");
+    let active = 0;
+
+    links.forEach((link, index) => {
+        function showPreview() {
+            links[active].dataset.active = "false";
+            previews[active].hidden = true;
+            link.dataset.active = "true";
+            previews[index].hidden = false;
+            active = index;
+        }
+
+        link.addEventListener("mouseenter", showPreview);
+        link.addEventListener("focus", showPreview);
+    });
+</script>
