@@ -8,6 +8,8 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     image: z.string().optional(),
+    section: z.string().trim().min(1).optional(),
+    order: z.number().optional(),
     startedDate: z.coerce.date(),
     finishedDate: z.coerce.date().optional(),
   }),
