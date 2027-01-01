@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import Highlight from "../components/Highlight.astro";
+import PageHeader from "../components/PageHeader.astro";
 import Layout from "../layout/Layout.astro";
 
 const sectionOrder = ["Contributions", "Events"];
@@ -32,9 +33,7 @@ projects.sort((a, b) => {
 ---
 
 <Layout>
-    <div class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4 pb-8 pt-20">
-        <h1 class="font-serif text-7xl text-ctp-mauve">Projects</h1>
-    </div>
+    <PageHeader>Projects</PageHeader>
     <div class="max-w-5xl w-full mx-auto grid grid-cols-2 gap-4">
         <div class="flex flex-col">
             {projects.map(({ id, data }, i) => (

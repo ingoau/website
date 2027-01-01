@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import PageHeader from "../../components/PageHeader.astro";
 import Layout from "../../layout/Layout.astro";
 
 interface Props {
@@ -20,10 +21,12 @@ const { Content } = await render(project);
 ---
 
 <Layout>
-    <article class="max-w-3xl mx-auto p-2 pt-20 space-y-4">
-        <h1 class="font-serif text-5xl text-ctp-mauve">{title}</h1>
-        <p>{description}</p>
-        {image && <img src={image} alt="" class="w-full aspect-video object-contain bg-ctp-base" />}
-        <Content />
+    <article class="max-w-3xl mx-auto px-2 pb-2">
+        <PageHeader>{title}</PageHeader>
+        <div class="space-y-4">
+            <p>{description}</p>
+            {image && <img src={image} alt="" class="w-full aspect-video object-contain bg-ctp-base" />}
+            <Content />
+        </div>
     </article>
 </Layout>
