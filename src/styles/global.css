@@ -38,6 +38,10 @@
         @apply font-serif font-normal;
     }
 
+    blockquote {
+        @apply border-s-2 font-serif font-normal italic;
+    }
+
     code {
         @apply font-mono font-normal;
     }
@@ -50,7 +54,7 @@
 
 .prose-mocha a,
 .link {
-    @apply text-ctp-mauve underline underline-offset-3 active:opacity-75;
+    @apply text-ctp-mauve underline decoration-ctp-mauve/50 underline-offset-3 hover:decoration-ctp-mauve active:opacity-75;
 }
 
 html {
