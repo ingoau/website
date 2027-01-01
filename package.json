@@ -32,6 +32,7 @@
   "devDependencies": {
     "@catppuccin/tailwindcss": "^1.0.0",
     "@iconify-json/ri": "^1.2.10",
+    "@tailwindcss/typography": "^0.5.20",
     "unplugin-icons": "^24.0.0"
   }
 }

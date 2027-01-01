@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@catppuccin/tailwindcss/mocha.css";
+@plugin "@tailwindcss/typography";
 
 @theme inline {
     --font-sans: var(--font-dm-sans);
@@ -7,8 +8,49 @@
     --font-serif: var(--font-dm-serif);
 }
 
-* {
-    @apply border-ctp-surface2;
+@layer base {
+    * {
+        @apply border-ctp-surface2;
+    }
+}
+
+.prose-mocha {
+    --tw-prose-body: var(--catppuccin-color-text);
+    --tw-prose-headings: var(--catppuccin-color-text);
+    --tw-prose-lead: var(--catppuccin-color-subtext1);
+    --tw-prose-links: var(--catppuccin-color-mauve);
+    --tw-prose-bold: var(--catppuccin-color-text);
+    --tw-prose-counters: var(--catppuccin-color-lavender);
+    --tw-prose-bullets: var(--catppuccin-color-mauve);
+    --tw-prose-hr: var(--catppuccin-color-surface1);
+    --tw-prose-quotes: var(--catppuccin-color-subtext1);
+    --tw-prose-quote-borders: var(--catppuccin-color-mauve);
+    --tw-prose-captions: var(--catppuccin-color-subtext0);
+    --tw-prose-kbd: var(--catppuccin-color-text);
+    --tw-prose-kbd-shadows: var(--catppuccin-color-surface2);
+    --tw-prose-code: var(--catppuccin-color-peach);
+    --tw-prose-pre-code: var(--catppuccin-color-text);
+    --tw-prose-pre-bg: var(--catppuccin-color-base);
+    --tw-prose-th-borders: var(--catppuccin-color-surface2);
+    --tw-prose-td-borders: var(--catppuccin-color-surface0);
+
+    :is(h1, h2, h3, h4) {
+        @apply font-serif font-normal;
+    }
+
+    code {
+        @apply font-mono font-normal;
+    }
+
+    code::before,
+    code::after {
+        content: none;
+    }
+}
+
+.prose-mocha a,
+.link {
+    @apply text-ctp-mauve underline underline-offset-4 hover:text-ctp-pink active:opacity-75;
 }
 
 html {
