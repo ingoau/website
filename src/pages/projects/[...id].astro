@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageHeader from "../../components/PageHeader.astro";
 import ProjectContent from "../../components/ProjectContent.astro";
+import ProjectCover from "../../components/ProjectCover.astro";
 import Layout from "../../layout/Layout.astro";
 
 interface Props {
@@ -24,7 +25,7 @@ const { title, image } = project.data;
     <article class="max-w-3xl mx-auto px-2 pb-2">
         <PageHeader>{title}</PageHeader>
         <div class="space-y-4">
-            {image && <img src={image} alt="" class="w-full aspect-video object-contain bg-ctp-base" />}
+            {image && <ProjectCover src={image} />}
             <ProjectContent project={project} />
         </div>
     </article>

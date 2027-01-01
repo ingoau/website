@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    src: ImageMetadata | string;
+}
+
+const { src } = Astro.props;
+const className = "w-full aspect-video object-contain bg-ctp-base";
+---
+
+{typeof src === "string" ? (
+    <img src={src} alt="" class={className} />
+) : (
+    <Image src={src} alt="" class={className} />
+)}

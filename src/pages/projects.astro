@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import Highlight from "../components/Highlight.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ProjectContent from "../components/ProjectContent.astro";
+import ProjectCover from "../components/ProjectCover.astro";
 import Layout from "../layout/Layout.astro";
 
 type Project = CollectionEntry<"projects">;
@@ -71,13 +72,7 @@ projects.sort((a, b) => {
             {projects.map((project, i) => (
                 <div data-preview hidden={i !== 0} class="space-y-2">
                     <a href={`/projects/${project.id}/`} class="block space-y-2">
-                        {project.data.image && (
-                            <img
-                                src={project.data.image}
-                                alt=""
-                                class="w-full aspect-video object-contain bg-ctp-base"
-                            />
-                        )}
+                        {project.data.image && <ProjectCover src={project.data.image} />}
                         <h2 class="font-serif text-2xl">{project.data.title}</h2>
                     </a>
                     <ProjectContent project={project} preview />
